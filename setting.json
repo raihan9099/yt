@@ -6,6 +6,17 @@
   "ffmpegPath": "ffmpeg",
   "cookiesFromBrowser": "",
   "searchLimit": 20,
+  "categories": [
+    { "name": "Trending", "q": "trending songs this week" },
+    { "name": "Bangla", "q": "bangla new song" },
+    { "name": "Hindi", "q": "hindi songs latest" },
+    { "name": "English", "q": "english pop hits" },
+    { "name": "Lo-fi", "q": "lofi chill beats" },
+    { "name": "Podcast", "q": "podcast full episode" },
+    { "name": "Nasheed", "q": "islamic nasheed" },
+    { "name": "Coke Studio", "q": "coke studio live" },
+    { "name": "Live", "q": "live concert audio" }
+  ],
   "streamCacheMinutes": 20,
   "defaultTheme": "dark",
   "accent": "#ff3d3d",
