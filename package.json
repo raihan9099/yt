@@ -1,0 +1,13 @@
+{
+  "name": "yt-audio-clone",
+  "version": "1.0.0",
+  "description": "YouTube-style audio-only player: search, stream audio, download audio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

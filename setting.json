@@ -1,0 +1,14 @@
+{
+  "appName": "AudioTube",
+  "host": "127.0.0.1",
+  "port": 3000,
+  "ytdlpPath": "yt-dlp",
+  "ffmpegPath": "ffmpeg",
+  "cookiesFromBrowser": "",
+  "searchLimit": 20,
+  "streamCacheMinutes": 20,
+  "defaultTheme": "dark",
+  "accent": "#ff3d3d",
+  "showThumbnails": true,
+  "mp3Bitrates": [96, 128, 192, 256, 320]
+}
