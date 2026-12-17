@@ -78,7 +78,7 @@ app.get('/api/search', async (req, res) => {
   try {
     const q = String(req.query.q || '').trim().slice(0, 200);
     if (!q) return res.json({ results: [] });
-    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || settings.searchLimit, 1), 60);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || settings.searchLimit, 1), 100);
     const key = q.toLowerCase() + '|' + limit;
     const hit = searchCache.get(key);
     if (hit && hit.exp > Date.now()) return res.json({ results: hit.results });
@@ -89,6 +89,21 @@ app.get('/api/search', async (req, res) => {
     searchCache.set(key, { results, exp: Date.now() + 5 * 60000 });
     res.json({ results });
   } catch (e) { fail(res, e); }
+});
+
+app.get('/api/suggest', (req, res) => {
+  const q = String(req.query.q || '').trim().slice(0, 100);
+  if (!q) return res.json({ suggestions: [] });
+  https
+    .get('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0' } }, (r) => {
+      let d = '';
+      r.setEncoding('utf8');
+      r.on('data', (c) => (d += c));
+      r.on('end', () => {
+        try { res.json({ suggestions: (JSON.parse(d)[1] || []).slice(0, 8) }); } catch (e) { res.json({ suggestions: [] }); }
+      });
+    })
+    .on('error', () => res.json({ suggestions: [] }));
 });
 
 app.get('/api/info/:id', async (req, res) => {
